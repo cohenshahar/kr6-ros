@@ -9,6 +9,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Obs.msg"
   "msg/JointCmd.msg"
   "srv/Reset.srv"
+  "srv/ResetToState.srv"
   "srv/ApplyCmd.srv"
   "srv/GetChunk.srv"
   "srv/GetObs.srv"

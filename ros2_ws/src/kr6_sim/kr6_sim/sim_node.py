@@ -35,11 +35,12 @@ from rclpy.node import Node  # noqa: E402
 from sensor_msgs.msg import Image, JointState  # noqa: E402
 
 from kr6_msgs.msg import JointCmd, Obs  # noqa: E402
-from kr6_msgs.srv import ApplyCmd, ApplyJoint, FinishEpisode, GetObs, Reset  # noqa: E402
+from kr6_msgs.srv import (ApplyCmd, ApplyJoint, FinishEpisode, GetObs,  # noqa: E402
+                          Reset, ResetToState)
 
 from core import (ARM, EXEC_GATE, EXEC_OVERTIME, LIFT_HEIGHT,  # noqa: E402
                   LIFT_HOLD_WINDOWS, TASKS, WINDOW_STEPS, SceneV2, load_systems)
-from executor import execute_window, preroll  # noqa: E402
+from executor import execute_window, preroll, reset_to_recorded_state  # noqa: E402
 from oracle import setup_episode  # noqa: E402
 from visibility import MIN_VISIBLE_PX, layout_ok  # noqa: E402
 
@@ -96,6 +97,8 @@ class SimNode(Node):
         self.spec_frames = []  # spectator frames
 
         self.create_service(Reset, "/kr6/reset", self.on_reset)
+        self.create_service(ResetToState, "/kr6/reset_to_state",
+                            self.on_reset_to_state)
         self.create_service(GetObs, "/kr6/get_obs", self.on_get_obs)
         self.create_service(ApplyCmd, "/kr6/apply_cmd", self.on_apply_cmd)
         self.create_service(ApplyJoint, "/kr6/apply_joint", self.on_apply_joint)
@@ -209,6 +212,38 @@ class SimNode(Node):
                 obj_start=[round(v, 4) for v in obj_start]))
         except Exception as e:  # surface the real error to the caller
             self.get_logger().error(f"reset failed: {e!r}")
+            res.ok = False
+            res.info = repr(e)
+        return res
+
+    def on_reset_to_state(self, req, res):
+        """Roundtrip-style episode start: exact recorded object poses."""
+        try:
+            q = np.asarray(req.obj_qpos, dtype=float)
+            assert q.shape == (21,), f"obj_qpos must be 21 floats, got {q.shape}"
+            reset_to_recorded_state(self.scene, q.reshape(3, 7))
+            preroll(self.scene)
+            task = req.task or "box"
+            self.task, self.obj = task, TASKS[task]["obj"]
+            self.rest_z = float(self.scene.obj_pos(self.obj)[2])
+            self.hold = 0
+            self.frames, self.spec_frames = [], []
+            if self.mode == "freerun":
+                self.window = 0
+                self.latest_cmd = None
+                self.stats = dict(applied_windows=0, cmd_age_windows=[],
+                                  window_wall_ms=[], obs_window_of={},
+                                  max_windows=350, success=False, windows=0)
+                self.stats["obs_window_of"][self.obs_seq + 1] = 0
+                self._publish_obs(False)
+                self.episode_active = True
+            res.ok = True
+            res.info = json.dumps(dict(
+                instruction=TASKS[task]["instruction"],
+                obj_start=[round(float(v), 4)
+                           for v in self.scene.obj_pos(self.obj)]))
+        except Exception as e:
+            self.get_logger().error(f"reset_to_state failed: {e!r}")
             res.ok = False
             res.info = repr(e)
         return res

@@ -1,0 +1,8 @@
+# Restore the exact recorded object poses (roundtrip convention) + preroll.
+# obj_qpos: 21 floats = crate/sealed_box/ball x 7 (pos+quat), the npz
+# obj_qpos_init layout. Sets the task for success predicates and recording.
+float64[] obj_qpos
+string task
+---
+bool ok
+string info
