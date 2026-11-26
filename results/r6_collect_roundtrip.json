@@ -1,0 +1,10 @@
+{
+ "gate": "R6",
+ "demos_kept": 30,
+ "attempts": 37,
+ "ros_replay_ok": 28,
+ "bar": "25/30",
+ "gate_pass": true,
+ "wall_s": 523.1,
+ "out": "/home/michael/Desktop/shahar/kr6-ros/results/r6_demos/sys00_box"
+}
