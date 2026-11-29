@@ -1,0 +1,194 @@
+{
+  "instruction": "pick up the white box and place it in the brown crate",
+  "task": "box",
+  "system": 0,
+  "camera": "cam_mid",
+  "extra_views": {
+    "frames_front": "cam_lift",
+    "frames_side": "cam_side_ny",
+    "frames_top": "cam_top"
+  },
+  "collected_via": "kr6-ros (R6)",
+  "episodes": [
+    {
+      "file": "demo_000.npz",
+      "ep_seed": 20000,
+      "windows": 209,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_001.npz",
+      "ep_seed": 20001,
+      "windows": 229,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_002.npz",
+      "ep_seed": 20002,
+      "windows": 231,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_003.npz",
+      "ep_seed": 20003,
+      "windows": 209,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_004.npz",
+      "ep_seed": 20004,
+      "windows": 208,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_005.npz",
+      "ep_seed": 20005,
+      "windows": 242,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_006.npz",
+      "ep_seed": 20007,
+      "windows": 232,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_007.npz",
+      "ep_seed": 20009,
+      "windows": 347,
+      "ros_replay_success": false
+    },
+    {
+      "file": "demo_008.npz",
+      "ep_seed": 20010,
+      "windows": 226,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_009.npz",
+      "ep_seed": 20011,
+      "windows": 239,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_010.npz",
+      "ep_seed": 20012,
+      "windows": 209,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_011.npz",
+      "ep_seed": 20015,
+      "windows": 338,
+      "ros_replay_success": false
+    },
+    {
+      "file": "demo_012.npz",
+      "ep_seed": 20016,
+      "windows": 214,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_013.npz",
+      "ep_seed": 20017,
+      "windows": 234,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_014.npz",
+      "ep_seed": 20018,
+      "windows": 220,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_015.npz",
+      "ep_seed": 20019,
+      "windows": 221,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_016.npz",
+      "ep_seed": 20021,
+      "windows": 335,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_017.npz",
+      "ep_seed": 20022,
+      "windows": 239,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_018.npz",
+      "ep_seed": 20023,
+      "windows": 214,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_019.npz",
+      "ep_seed": 20024,
+      "windows": 208,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_020.npz",
+      "ep_seed": 20025,
+      "windows": 238,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_021.npz",
+      "ep_seed": 20027,
+      "windows": 208,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_022.npz",
+      "ep_seed": 20028,
+      "windows": 239,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_023.npz",
+      "ep_seed": 20029,
+      "windows": 236,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_024.npz",
+      "ep_seed": 20030,
+      "windows": 220,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_025.npz",
+      "ep_seed": 20031,
+      "windows": 208,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_026.npz",
+      "ep_seed": 20032,
+      "windows": 211,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_027.npz",
+      "ep_seed": 20033,
+      "windows": 232,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_028.npz",
+      "ep_seed": 20035,
+      "windows": 209,
+      "ros_replay_success": true
+    },
+    {
+      "file": "demo_029.npz",
+      "ep_seed": 20036,
+      "windows": 208,
+      "ros_replay_success": true
+    }
+  ]
+}
